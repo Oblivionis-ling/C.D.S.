@@ -1,0 +1,90 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+personality = "pragmatic"
+model = "deepseek-v4-flash"
+model_provider = "deepseek"
+model_reasoning_effort = "high"
+preferred_auth_method = "apikey"
+forced_login_method = "api"
+model_catalog_json = "__MODELS_JSON_PATH__"
+
+[model_providers.chatgpt_http]
+name = "ChatGPT HTTP"
+base_url = "https://chatgpt.com/backend-api/codex"
+wire_api = "responses"
+requires_openai_auth = true
+supports_websockets = false
+
+[desktop]
+conversationDetailMode = "STEPS_COMMANDS"
+sansFontSize = 16
+codeFontSize = 13
+ambient-suggestions-enabled = false
+localeOverride = "zh-CN"
+show-context-window-usage = true
+followUpQueueMode = "queue"
+
+[windows]
+sandbox = "elevated"
+
+[sandbox_workspace_write]
+network_access = true
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\bu']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\xiu']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\z']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\c']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\c-2']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\wei']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\x-z']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-28\ren']
+trust_level = "trusted"
+
+[projects.'__USERPROFILE__\documents\codex\2026-07-29\zhei']
+trust_level = "trusted"
+
+[projects.'g:\codex_work']
+trust_level = "trusted"
+
+[projects.'g:\codex-blender']
+trust_level = "trusted"
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-08-06T07:53:36Z"
+source_type = "local"
+source = '\\?\__USERPROFILE__\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[model_providers.deepseek]
+name = "deepseek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+experimental_bearer_token = "__DEEPSEEK_API_KEY__"

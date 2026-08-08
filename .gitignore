@@ -1,0 +1,10 @@
+# 本地密钥（防御性忽略，正常不会出现在此目录）
+deepseek_api_key.txt
+
+# 备份/临时文件
+*.bak
+_test_*/
+
+# Windows 系统垃圾
+Thumbs.db
+Desktop.ini
