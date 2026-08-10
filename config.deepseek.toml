@@ -8,7 +8,7 @@ preferred_auth_method = "apikey"
 forced_login_method = "api"
 model_catalog_json = "__MODELS_JSON_PATH__"
 
-[model_providers.chatgpt_http]
+[model_providers.chatgpt-http]
 name = "ChatGPT HTTP"
 base_url = "https://chatgpt.com/backend-api/codex"
 wire_api = "responses"

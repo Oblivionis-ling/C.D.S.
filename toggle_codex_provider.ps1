@@ -69,7 +69,7 @@ function Get-CurrentMode {
         if ($lines[$i] -match '^\s*model_provider\s*=\s*"([^"]+)"') {
             $value = $matches[1].ToLowerInvariant()
             if ($value -eq 'deepseek') { return 'deepseek' }
-            if ($value -eq 'chatgpt_http' -or $value -eq 'chatgpt' -or $value -eq 'openai') { return 'gpt' }
+            if ($value -eq 'chatgpt-http' -or $value -eq 'chatgpt_http' -or $value -eq 'chatgpt' -or $value -eq 'openai') { return 'gpt' }
             return $value
         }
     }
@@ -108,11 +108,28 @@ function ConvertTo-DeviceConfig {
     return $Content
 }
 
+function ConvertTo-CanonicalProviderId {
+    param([string]$Content)
+    # GPT history is keyed by provider ID. Keep the hyphenated ID used by
+    # existing Codex records, while accepting the legacy underscore alias.
+    $Content = [regex]::Replace(
+        $Content,
+        '(?m)(^\s*model_provider\s*=\s*")chatgpt_http(")',
+        '$1chatgpt-http$2'
+    )
+    return [regex]::Replace(
+        $Content,
+        '(?m)(^\s*\[model_providers\.)chatgpt_http(\])',
+        '$1chatgpt-http$2'
+    )
+}
+
 function ConvertTo-CanonicalTemplate {
     param([string]$Content)
     # 把当前设备的用户目录还原为占位符，保证模板不依赖任何具体设备
     $pattern = '(?i)' + [regex]::Escape($env:USERPROFILE) + '(?=\\|''|"|$)'
-    return [regex]::Replace($Content, $pattern, '__USERPROFILE__')
+    $Content = [regex]::Replace($Content, $pattern, '__USERPROFILE__')
+    return ConvertTo-CanonicalProviderId -Content $Content
 }
 
 function Backup-Config {
@@ -247,6 +264,7 @@ try {
             throw "DeepSeek 模板中未找到占位符 $ModelsPlaceholder，已中止。"
         }
         $content = $content.Replace($ModelsPlaceholder, $modelsPath)
+        $content = ConvertTo-CanonicalProviderId -Content $content
         $content = ConvertTo-DeviceConfig $content
         [System.IO.File]::WriteAllText($ConfigPath, $content.TrimEnd() + "`r`n", $utf8)
 
@@ -258,13 +276,14 @@ try {
         Write-Ok "API Key 已保存到 $KeyFile，下次切换无需再输入。"
     } else {
         $content = (Get-Content -LiteralPath $GptTemplate -Raw).TrimEnd() + "`r`n"
+        $content = ConvertTo-CanonicalProviderId -Content $content
         $content = ConvertTo-DeviceConfig $content
         [System.IO.File]::WriteAllText($ConfigPath, $content, $utf8)
     }
 
     if (-not (Test-Toml -Path $ConfigPath)) { throw "配置未通过 TOML 校验。" }
 
-    $expectedProvider = if ($Target -eq 'deepseek') { 'deepseek' } else { 'chatgpt_http' }
+    $expectedProvider = if ($Target -eq 'deepseek') { 'deepseek' } else { 'chatgpt-http' }
     $written = Get-Content -LiteralPath $ConfigPath -Raw
     if ($written -notmatch ('model_provider\s*=\s*"' + [regex]::Escape($expectedProvider) + '"')) {
         throw "写入后的配置中未找到 model_provider = `"$expectedProvider`"，校验失败。"
@@ -292,5 +311,5 @@ catch {
 }
 
 Write-Warn "请完全退出并重新打开 Codex 客户端（或新开 CLI 终端）后才会生效。"
-Write-Warn "切换提供方后，历史会话会按登录方式分组显示，看不到另一组会话属正常现象。"
+Write-Warn "GPT 配置现在固定使用 chatgpt-http，已有 GPT 历史会话应继续显示；DeepSeek 会话仍按独立 provider 分组。"
 exit 0
