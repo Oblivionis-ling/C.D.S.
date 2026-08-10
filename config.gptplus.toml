@@ -2,11 +2,11 @@ approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 personality = "pragmatic"
 model = "gpt-5.6-luna"
-model_provider = "chatgpt_http"
+model_provider = "chatgpt-http"
 model_reasoning_effort = "xhigh"
 service_tier = "priority"
 
-[model_providers.chatgpt_http]
+[model_providers.chatgpt-http]
 name = "ChatGPT HTTP"
 base_url = "https://chatgpt.com/backend-api/codex"
 wire_api = "responses"

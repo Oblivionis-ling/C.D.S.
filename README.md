@@ -1,5 +1,7 @@
 # C.D.S. — Codex DeepSeek Switch
 
+当前版本：1.0.1
+
 **C.D.S.** = **C**odex **D**eep**S**witch（仓库名缩写，全称 Codex DeepSeek Switch）。
 
 > 给 OpenAI Codex 装一个「备用油箱」：ChatGPT Plus 额度用完时一键切到 DeepSeek 继续干活，额度恢复后一键切回 GPT。
@@ -61,7 +63,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\toggle_codex_provider.ps1 
 
 Codex 的模型提供方由 `%USERPROFILE%\.codex\config.toml` 控制。这个工具维护两份「占位符化」的配置模板：
 
-- `config.gptplus.toml` — GPT 模式（`chatgpt_http` provider）
+- `config.gptplus.toml` — GPT 模式（`chatgpt-http` provider）
 - `config.deepseek.toml` — DeepSeek 模式（Responses API）
 
 每次切换时脚本会：
@@ -92,7 +94,7 @@ API Key 不写进模板：首次切换时手动输入，保存在 `~/.codex/deep
 
 ## FAQ
 
-- **切换后看不到历史会话？** 正常。Codex 按登录方式分组存放会话，切回另一模式后即恢复显示。
+- **切换后看不到历史会话？** 请先确认 GPT 配置使用 `chatgpt-http` provider；旧版 `chatgpt_http` 会在下一次切换时自动规范化。DeepSeek 会话仍按独立 provider 分组。
 - **想用 `deepseek-v4-pro`？** 编辑 `config.deepseek.toml` 的 `model` 行，再执行一次切换。
 - **API Key 失效了？** 删除 `~/.codex/deepseek_api_key.txt`，再切一次会提示重新输入。
 - **新设备上第一次点「一键切换」报错？** 新设备还没有配置文件，脚本无法判断方向，请先用「启用DeepSeek.bat」或「切回GPT.bat」指定方向。
